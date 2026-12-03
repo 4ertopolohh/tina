@@ -1,0 +1,10 @@
+{
+  "name": "tina",
+  "private": true,
+  "scripts": {
+    "deploy": "gh-pages -d . -s \"{*.html,*.css,*.jpg,fonts/**}\""
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
