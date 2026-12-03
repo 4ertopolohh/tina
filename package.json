@@ -2,7 +2,7 @@
   "name": "tina",
   "private": true,
   "scripts": {
-    "deploy": "gh-pages -d . -s \"{*.html,*.css,*.jpg,fonts/**}\""
+    "deploy": "gh-pages -d . -s \"{*.html,*.css,*.jpg,fonts/**,textures/*.webp}\""
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"
