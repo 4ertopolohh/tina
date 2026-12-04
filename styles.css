@@ -1,5 +1,7 @@
 body{
-    background-color: #6536a2;
+    position: relative;
+    isolation: isolate;
+    background: #69458b url("textures/violet.webp") center top / 1500px auto repeat;
     margin: clamp(12px, calc(20px + (100vw - 325px) / 5), 48px)
             clamp(12px, calc(20px + (100vw - 325px) / 6), 40px);
 }
@@ -290,6 +292,19 @@ h1, p, span, a, button{
     transform: rotate(-8deg);
 }
 
+body::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -10px;
+    bottom: 12%;
+    width: 60px;
+    height: 38px;
+    background: url("decor/violas.webp") center / contain no-repeat;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
 @media (max-width: 312px) {
     .timer .timer-values {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -342,6 +357,16 @@ h1, p, span, a, button{
         grid-area: sign;
         margin-top: 24px;
         font-size: 1.375rem;
+    }
+
+    body::after {
+        width: clamp(100px, 12vw, 176px);
+        height: 94px;
+        right: clamp(-28px, -2vw, -12px);
+        bottom: -24px;
+        background-image: url("decor/tape.webp"), url("decor/violas.webp");
+        background-position: 15% 65%, center;
+        background-size: 22% auto, contain;
     }
 
     body::before {

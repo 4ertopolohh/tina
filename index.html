@@ -22,7 +22,7 @@
         </div>
         <div class="text">
             <h1 class="title">Тина, с днем рождения!!!</h1>
-            <p class="message">Ты самая хорошая, добрая, умная, красивая, талантливая, понимающая, сильная, и ты заслуживаешь только самого лучшего!!!</p>
+            <p class="message">Ты самая хорошая, добрая, умная, красивая, талантливая, понимающая, сильная, и ты заслуживаешь только самого лучшего!!! Я тебя леплю!!!</p>
         </div>
         <div class="images-2">
             <div class="photo-print">
@@ -78,5 +78,34 @@
         </div>
         <span class="signature">От Вани!!!</span>
     </div>
+    <audio id="soundtrack" preload="auto" src="./Mac Demarco - Freaking Out The Neighborhood.mp3"></audio>
+    <script>
+        (() => {
+            const track = document.getElementById("soundtrack");
+            const sphere = document.querySelector(".sphere");
+            const listeners = new AbortController();
+            const options = { capture: true, signal: listeners.signal };
+
+            async function start() {
+                try {
+                    await track.play();
+                    listeners.abort();
+                } catch (error) {
+                    if (error.name !== "NotAllowedError") {
+                        listeners.abort();
+                        console.warn("Не удалось воспроизвести музыку.", error);
+                    }
+                }
+            }
+
+            document.addEventListener("click", start, options);
+            document.addEventListener("pointerup", start, options);
+            document.addEventListener("keydown", start, options);
+            window.addEventListener("message", event => {
+                if (event.source === sphere.contentWindow && event.data === "sphere-interaction") start();
+            }, options);
+            start();
+        })();
+    </script>
 </body>
 </html>
