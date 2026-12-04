@@ -13,6 +13,11 @@ canvas:active { cursor:grabbing }
 <canvas width="100" height="100" role="img" aria-label="Жёлтый шар с улыбкой, вращается перетаскиванием"></canvas>
 <script>
 const canvas = document.querySelector('canvas');
+function notifyInteraction() {
+  window.parent.postMessage("sphere-interaction", "*");
+}
+canvas.addEventListener("pointerup", notifyInteraction, { once: true });
+document.addEventListener("keydown", notifyInteraction, { once: true });
 const gl = canvas.getContext('webgl', {alpha:true, premultipliedAlpha:false});
 function shader(type, source) {
   const result = gl.createShader(type);
